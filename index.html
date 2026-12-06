@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaurav Roy — Data Analyst &amp; Data Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'paper': 'var(--paper)',
+            'paper-card': 'var(--paper-card)',
+            'paper-white': 'var(--paper-white)',
+            'ink': 'var(--ink)',
+            'ink-muted': 'var(--ink-muted)',
+            'ink-subtle': 'var(--ink-subtle)',
+            'rule': 'var(--rule)',
+            'rule-strong': 'var(--rule-strong)',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"IBM Plex Mono"', 'monospace'],
+          },
+          fontSize: {
+            'hero': ['52px', { lineHeight: '1.08', letterSpacing: '-0.03em', fontWeight: '700' }],
+            'hero-mobile': ['32px', { lineHeight: '1.12', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'sec-title': ['32px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'sec-title-mobile': ['24px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'card-title': ['20px', { lineHeight: '1.3', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '1.6', fontWeight: '400' }],
+            'mono-nav': ['11px', { lineHeight: '1.2', letterSpacing: '0.12em', fontWeight: '500' }],
+            'mono-tag': ['11px', { lineHeight: '1.2', letterSpacing: '0.08em', fontWeight: '500' }],
+            'mono-metric': ['28px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '600' }],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F5F4F0;
+      --paper-card: #FAF9F6;
+      --paper-white: #FFFFFF;
+      --ink: #141413;
+      --ink-muted: #575650;
+      --ink-subtle: #5F5E58;
+      --rule: #DFDDD5;
+      --rule-strong: #C5C2B8;
+    }
+    html.dark {
+      --paper: #141413;
+      --paper-card: #1C1C1A;
+      --paper-white: #242421;
+      --ink: #F5F4F0;
+      --ink-muted: #C5C2B8;
+      --ink-subtle: #A3A096;
+      --rule: #2E2E2A;
+      --rule-strong: #45443E;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-body antialiased selection:bg-ink selection:text-paper">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Hairline Navigation Bar (ArtCraft style) -->
+    <header class="sticky top-0 z-30 bg-paper border-b border-rule">
+      <div class="max-w-6xl mx-auto px-4 md:px-8 h-14 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <a href="#profile" class="inline-flex items-center gap-2 font-display font-bold text-ink tracking-tight">
+            <span class="w-6 h-6 bg-ink text-paper flex items-center justify-center font-mono text-mono-tag">GR</span>
+            <span class="text-sm font-semibold">GAURAV ROY</span>
+          </a>
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1 ml-2">
+            <a href="#profile" class="px-2.5 py-1 bg-ink text-paper font-mono text-mono-nav uppercase">Profile</a>
+            <a href="#impact" class="px-2.5 py-1 text-ink-muted hover:text-ink font-mono text-mono-nav uppercase transition-colors">Impact</a>
+            <a href="#experience" class="px-2.5 py-1 text-ink-muted hover:text-ink font-mono text-mono-nav uppercase transition-colors">Experience</a>
+            <a href="#projects" class="px-2.5 py-1 text-ink-muted hover:text-ink font-mono text-mono-nav uppercase transition-colors">Projects</a>
+            <a href="#skills" class="px-2.5 py-1 text-ink-muted hover:text-ink font-mono text-mono-nav uppercase transition-colors">Skills</a>
+            <a href="#education" class="px-2.5 py-1 text-ink-muted hover:text-ink font-mono text-mono-nav uppercase transition-colors">Education</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="https://github.com/GauravRoy092" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 font-mono text-mono-nav uppercase text-ink-muted hover:text-ink transition-colors">
+            <span>GitHub</span>
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_outward</span>
+          </a>
+          <a href="https://www.linkedin.com/in/gaurav-roy-6580b222b/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 font-mono text-mono-nav uppercase text-ink-muted hover:text-ink transition-colors">
+            <span>LinkedIn</span>
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_outward</span>
+          </a>
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 border border-rule bg-paper-card text-ink hover:border-ink transition-colors">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-base" aria-hidden="true">dark_mode</span>
+          </button>
+          <button id="open-resume-modal" type="button" class="px-3.5 py-2 bg-ink text-paper font-mono text-mono-nav uppercase hover:bg-ink-muted transition-colors">
+            View Resume
+          </button>
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden p-1.5 border border-rule bg-paper-card text-ink">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-rule bg-paper-card px-4 py-3">
+        <div class="flex flex-col gap-2">
+          <a href="#profile" class="mobile-nav-link font-mono text-mono-nav uppercase py-1 text-ink">Profile</a>
+          <a href="#impact" class="mobile-nav-link font-mono text-mono-nav uppercase py-1 text-ink-muted">Impact</a>
+          <a href="#experience" class="mobile-nav-link font-mono text-mono-nav uppercase py-1 text-ink-muted">Experience</a>
+          <a href="#projects" class="mobile-nav-link font-mono text-mono-nav uppercase py-1 text-ink-muted">Projects</a>
+          <a href="#skills" class="mobile-nav-link font-mono text-mono-nav uppercase py-1 text-ink-muted">Skills</a>
+          <a href="#education" class="mobile-nav-link font-mono text-mono-nav uppercase py-1 text-ink-muted">Education</a>
+          <a href="#contact" class="mobile-nav-link font-mono text-mono-nav uppercase py-1 text-ink-muted">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Centered ArtCraft-Style Hero -->
+      <section id="profile" class="scroll-mt-16 border-b border-rule">
+        <div class="max-w-4xl mx-auto px-4 md:px-8 py-20 md:py-28 text-center flex flex-col items-center gap-6">
+          <h1 class="font-display text-hero-mobile md:text-hero text-ink text-balance">
+            Gaurav Roy.<br>Data Analyst &amp; Engineer.
+          </h1>
+          <p class="font-body text-body-lg text-ink-muted max-w-2xl text-pretty">
+            Early-career data professional with experience in data validation, business operations, and warehouse robotics analytics; B.Tech in Electronics and Communication Engineering. Targeting Data Analyst and Data Engineer roles with SQL, Python, Power BI, and Excel.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button id="hero-resume-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 bg-ink text-paper font-mono text-mono-nav uppercase hover:bg-ink-muted transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">description</span>
+              <span>View Resume</span>
+            </button>
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 bg-paper-card text-ink border border-rule-strong font-mono text-mono-nav uppercase hover:border-ink transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">grid_view</span>
+              <span>Explore Projects</span>
+            </a>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-mono-tag uppercase text-ink-subtle">
+            <span>New Delhi, India</span>
+            <span>·</span>
+            <a href="tel:+917303528514" class="tabular-nums hover:text-ink transition-colors">+91 73035 28514</a>
+            <span>·</span>
+            <a href="mailto:royg48848@gmail.com" class="hover:text-ink transition-colors">royg48848@gmail.com</a>
+            <span>·</span>
+            <a href="https://github.com/GauravRoy092" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors underline underline-offset-4">GitHub: GauravRoy092</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 01/IMPACT — 4-Column Hairline Metric Grid -->
+      <section id="impact" class="scroll-mt-16 border-b border-rule">
+        <div class="max-w-6xl mx-auto px-4 md:px-8 py-16 md:py-20 flex flex-col gap-10">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-tag uppercase text-ink-subtle">01/IMPACT · MEASURABLE OUTCOMES</span>
+            <h2 class="font-display text-sec-title-mobile md:text-sec-title text-ink">Proven in production &amp; analysis.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-rule bg-paper-card">
+            <article class="p-6 border-r border-b border-rule flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-tag text-ink-subtle">01</span>
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle">Grey Orange</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-mono-metric text-ink tabular-nums">42%</span>
+                <p class="font-body text-body-md text-ink-muted">Faster incident workflow (6 hrs → 3.5 hrs)</p>
+              </div>
+            </article>
+
+            <article class="p-6 border-r border-b border-rule flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-tag text-ink-subtle">02</span>
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle">Robotics QA</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-mono-metric text-ink tabular-nums">2.7 → 47.5h</span>
+                <p class="font-body text-body-md text-ink-muted">Bot MTBF reliability improvement</p>
+              </div>
+            </article>
+
+            <article class="p-6 border-r border-b border-rule flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-tag text-ink-subtle">03</span>
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle">Credit Risk</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-mono-metric text-ink tabular-nums">2.26M+</span>
+                <p class="font-body text-body-md text-ink-muted">Historical loan records analyzed</p>
+              </div>
+            </article>
+
+            <article class="p-6 border-r border-b border-rule flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-tag text-ink-subtle">04</span>
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle">EIL</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-mono-metric text-ink tabular-nums">5,000+</span>
+                <p class="font-body text-body-md text-ink-muted">Records validated for audit readiness</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 02/EXPERIENCE — Spec Rows -->
+      <section id="experience" class="scroll-mt-16 border-b border-rule">
+        <div class="max-w-6xl mx-auto px-4 md:px-8 py-16 md:py-20 flex flex-col gap-10">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-tag uppercase text-ink-subtle">02/EXPERIENCE · CHRONOLOGICAL</span>
+            <h2 class="font-display text-sec-title-mobile md:text-sec-title text-ink">Operations, QA, and data validation.</h2>
+          </div>
+
+          <div class="border-t border-l border-rule bg-paper-card">
+            <!-- Role 1 -->
+            <article class="p-6 md:p-8 border-r border-b border-rule grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-4 flex flex-col gap-2">
+                <span class="font-mono text-mono-tag text-ink-subtle">01 · FEB 2026 – PRESENT</span>
+                <h3 class="font-display text-card-title text-ink">Grey Orange</h3>
+                <p class="font-mono text-mono-tag uppercase text-ink-muted">GET – Robotics QA Engineer I</p>
+                <p class="font-body text-body-md text-ink-subtle">Warehouse robotics operations</p>
+              </div>
+              <ul class="lg:col-span-8 flex flex-col gap-2.5 font-body text-body-md text-ink-muted list-disc pl-5">
+                <li>Coordinate incident response across on-site teams, vendors, and engineering to support uptime and SLA targets for global warehouse robotics operations.</li>
+                <li>Reduced incident process time from 6 hours to 3.5 hours (about 42%) across the incident workflow.</li>
+                <li>Supported reliability improvements that raised bot mean time between failures (MTBF) from 2.7 to 47.5 hours.</li>
+              </ul>
+            </article>
+
+            <!-- Role 2 -->
+            <article class="p-6 md:p-8 border-r border-b border-rule grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-4 flex flex-col gap-2">
+                <span class="font-mono text-mono-tag text-ink-subtle">02 · JUN 2025 – NOV 2025</span>
+                <h3 class="font-display text-card-title text-ink">DotPe</h3>
+                <p class="font-mono text-mono-tag uppercase text-ink-muted">Operations Analyst (Internship)</p>
+              </div>
+              <ul class="lg:col-span-8 flex flex-col gap-2.5 font-body text-body-md text-ink-muted list-disc pl-5">
+                <li>Checked billing compliance across 60 outlets using Rista SaaS.</li>
+                <li>Analysed data across 20+ lenders and 10+ products, then presented findings to 5+ stakeholders to support operational decisions.</li>
+              </ul>
+            </article>
+
+            <!-- Role 3 -->
+            <article class="p-6 md:p-8 border-r border-b border-rule grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-4 flex flex-col gap-2">
+                <span class="font-mono text-mono-tag text-ink-subtle">03 · APR 2023 – JUN 2023</span>
+                <h3 class="font-display text-card-title text-ink">Engineers India Limited</h3>
+                <p class="font-mono text-mono-tag uppercase text-ink-muted">Operational Specialist Intern</p>
+              </div>
+              <ul class="lg:col-span-8 flex flex-col gap-2.5 font-body text-body-md text-ink-muted list-disc pl-5">
+                <li>Validated 5,000+ records for data quality and audit readiness.</li>
+                <li>Coordinated documentation with 10+ stakeholders, reducing correction cycles by 10%.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 03/PROJECTS — ArtCraft Catalog Cards -->
+      <section id="projects" class="scroll-mt-16 border-b border-rule">
+        <div class="max-w-6xl mx-auto px-4 md:px-8 py-16 md:py-20 flex flex-col gap-10">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-tag uppercase text-ink-subtle">03/THE LINEUP · OPEN SOURCE ON GITHUB</span>
+            <h2 class="font-display text-sec-title-mobile md:text-sec-title text-ink">Built the hard way.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-rule bg-paper-card items-stretch">
+            <!-- Project 1: BiTool -->
+            <article class="p-6 md:p-8 border-r border-b border-rule flex flex-col justify-between gap-8 h-full">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-tag text-ink-subtle">01 · OFFLINE DESKTOP BI</span>
+                  <span class="px-2 py-0.5 border border-rule font-mono text-mono-tag uppercase text-ink-muted">RUST · DUCKDB · SQLITE</span>
+                </div>
+                <h3 class="font-display text-card-title text-ink">BiTool – Offline Desktop Analytics Studio</h3>
+                <ul class="flex flex-col gap-2 font-body text-body-md text-ink-muted list-disc pl-5">
+                  <li>Built an offline desktop BI application that imports CSV, Excel, JSON, and Parquet data and supports local SQL analysis.</li>
+                  <li>Created visual worksheet and dashboard builders with chart suggestions, generated SQL, and trend and reference-line analytics.</li>
+                </ul>
+              </div>
+
+              <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+                <a href="https://github.com/GauravRoy092/Rust-Bitool-Way" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper font-mono text-mono-nav uppercase hover:bg-ink-muted transition-colors">
+                  <span>Explore BiTool</span>
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_outward</span>
+                </a>
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle">LOCAL-FIRST SQL</span>
+              </div>
+            </article>
+
+            <!-- Project 2: Consumer Credit Exposure -->
+            <article class="p-6 md:p-8 border-r border-b border-rule flex flex-col justify-between gap-8 h-full">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-tag text-ink-subtle">02 · RISK DIAGNOSTICS</span>
+                  <span class="px-2 py-0.5 border border-rule font-mono text-mono-tag uppercase text-ink-muted">PYTHON · PANDAS · SQL · PLOTLY</span>
+                </div>
+                <h3 class="font-display text-card-title text-ink">Consumer Credit Exposure &amp; Portfolio Risk Diagnostics</h3>
+                <ul class="flex flex-col gap-2 font-body text-body-md text-ink-muted list-disc pl-5">
+                  <li>Analysed approximately 2.26 million historical loan records to compare default and charge-off risk across borrower and loan segments.</li>
+                  <li>Built an interactive risk dashboard; analysis highlighted small-business loan charge-offs nearing 30% and renter default rates about 5% higher than mortgage holders.</li>
+                </ul>
+              </div>
+
+              <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+                <a href="https://github.com/GauravRoy092/credit_portfolio_exposure" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper font-mono text-mono-nav uppercase hover:bg-ink-muted transition-colors">
+                  <span>Explore Risk Repo</span>
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_outward</span>
+                </a>
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle">2.26M+ RECORDS</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 04/SKILLS & 05/EDUCATION -->
+      <section id="skills" class="scroll-mt-16 border-b border-rule">
+        <div class="max-w-6xl mx-auto px-4 md:px-8 py-16 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <!-- Skills -->
+          <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-tag uppercase text-ink-subtle">04/SKILLS · TOOLKIT</span>
+              <h2 class="font-display text-sec-title-mobile md:text-sec-title text-ink">Analytics &amp; Engineering</h2>
+            </div>
+
+            <div class="border-t border-l border-rule bg-paper-card">
+              <div class="p-6 border-r border-b border-rule flex flex-col gap-3">
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle">01 · ANALYTICS</span>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">SQL</span>
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">Python</span>
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">Excel</span>
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">Power BI</span>
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">Data visualization</span>
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">Statistics</span>
+                </div>
+              </div>
+              <div class="p-6 border-r border-b border-rule flex flex-col gap-3">
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle">02 · DATA ENGINEERING</span>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">Data modeling</span>
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">ETL</span>
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">Snowflake</span>
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">dbt</span>
+                  <span class="px-2.5 py-1 border border-rule bg-paper font-mono text-mono-tag text-ink">Docker</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education & Certifications -->
+          <div id="education" class="scroll-mt-16 flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-tag uppercase text-ink-subtle">05/EDUCATION &amp; CERTIFICATIONS</span>
+              <h2 class="font-display text-sec-title-mobile md:text-sec-title text-ink">Credentials</h2>
+            </div>
+
+            <div class="border-t border-l border-rule bg-paper-card">
+              <article class="p-6 border-r border-b border-rule flex flex-col gap-1.5">
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle tabular-nums">2021–2025 · DEGREE</span>
+                <h3 class="font-display text-card-title text-ink">B.Tech, Electronics and Communication Engineering</h3>
+                <p class="font-body text-body-md text-ink-muted">Guru Tegh Bahadur Institute of Technology, Delhi</p>
+              </article>
+              <article class="p-6 border-r border-b border-rule flex flex-col gap-1.5">
+                <span class="font-mono text-mono-tag uppercase text-ink-subtle">COURSERA · CERTIFICATION</span>
+                <h3 class="font-display text-card-title text-ink">
+                  <a href="https://drive.google.com/file/d/1xIorWz4Em2fMT700ACPI1EMGf2_Z0hm6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:underline underline-offset-4">
+                    <span>Google Data Analytics Professional Certificate</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_outward</span>
+                  </a>
+                </h3>
+                <p class="font-body text-body-md text-ink-muted">Coursera</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Multi-Column Editorial Footer (ArtCraft style) -->
+    <footer id="contact" class="scroll-mt-16 bg-paper-card">
+      <div class="max-w-6xl mx-auto px-4 md:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-2 font-display font-bold text-ink">
+            <span class="w-6 h-6 bg-ink text-paper flex items-center justify-center font-mono text-mono-tag">GR</span>
+            <span class="text-sm font-semibold">GAURAV ROY</span>
+          </div>
+          <p class="font-body text-body-md text-ink-muted max-w-sm">
+            Data Analyst and Data Engineer based in New Delhi, India. Focused on SQL, Python, warehouse robotics QA, and analytical tooling.
+          </p>
+          <a href="mailto:royg48848@gmail.com" class="font-mono text-mono-tag uppercase text-ink underline underline-offset-4">royg48848@gmail.com</a>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <span class="font-mono text-mono-tag uppercase text-ink-subtle mb-1">SECTIONS</span>
+          <a href="#profile" class="font-body text-body-md text-ink-muted hover:text-ink">Profile</a>
+          <a href="#impact" class="font-body text-body-md text-ink-muted hover:text-ink">Impact</a>
+          <a href="#experience" class="font-body text-body-md text-ink-muted hover:text-ink">Experience</a>
+          <a href="#projects" class="font-body text-body-md text-ink-muted hover:text-ink">Projects</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <span class="font-mono text-mono-tag uppercase text-ink-subtle mb-1">CONNECT</span>
+          <a href="tel:+917303528514" class="font-body text-body-md text-ink-muted hover:text-ink tabular-nums">+91 73035 28514</a>
+          <span class="font-body text-body-md text-ink-muted">New Delhi, India</span>
+          <a href="https://github.com/GauravRoy092" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-ink hover:underline">GitHub (GauravRoy092)</a>
+          <a href="https://www.linkedin.com/in/gaurav-roy-6580b222b/" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-ink hover:underline">LinkedIn</a>
+        </div>
+      </div>
+      <div class="border-t border-rule">
+        <div class="max-w-6xl mx-auto px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-2 font-mono text-mono-tag uppercase text-ink-subtle">
+          <span>GAURAV ROY · PORTFOLIO</span>
+          <span>DATA ANALYST &amp; DATA ENGINEER</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Resume Summary Modal -->
+  <div id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-paper-white text-ink border border-rule-strong max-w-2xl w-full max-h-[870px] flex flex-col overflow-hidden" data-stitch-vh="max-h-[870px]===max-h-[85vh]">
+      <header class="px-6 py-4 border-b border-rule flex items-center justify-between gap-4 bg-paper">
+        <h2 id="resume-modal-title" class="font-mono text-mono-nav uppercase text-ink">RESUME SUMMARY — GAURAV ROY</h2>
+        <button id="close-resume-modal" type="button" aria-label="Close resume preview" class="p-1 border border-rule bg-paper-white text-ink hover:border-ink">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="p-6 overflow-y-auto flex flex-col gap-4 font-body text-body-md text-ink-muted">
+        <div class="border-b border-rule pb-3">
+          <p class="font-display font-bold text-ink text-lg">Gaurav Roy</p>
+          <p class="font-mono text-mono-tag text-ink-subtle">New Delhi, India | +91 73035 28514 | royg48848@gmail.com | GitHub: GauravRoy092</p>
+        </div>
+        <div>
+          <p class="font-mono text-mono-tag uppercase text-ink mb-1">Profile</p>
+          <p>Early-career data professional with experience in data validation, business operations, and warehouse robotics analytics; B.Tech in Electronics and Communication Engineering. Targeting Data Analyst and Data Engineer roles; hands-on with SQL, Python, Power BI, Excel, and data-focused projects.</p>
+        </div>
+        <div>
+          <p class="font-mono text-mono-tag uppercase text-ink mb-1">Experience</p>
+          <p><strong class="text-ink">Grey Orange</strong> — GET – Robotics QA Engineer I (Feb 2026 – Present): Incident response across global warehouse robotics operations; reduced incident process time by ~42% (6h → 3.5h) and raised bot MTBF from 2.7 to 47.5 hours.</p>
+          <p class="mt-1"><strong class="text-ink">DotPe</strong> — Operations Analyst Intern (Jun 2025 – Nov 2025): Billing compliance across 60 outlets via Rista SaaS; analysed 20+ lenders and 10+ products for 5+ stakeholders.</p>
+          <p class="mt-1"><strong class="text-ink">Engineers India Limited</strong> — Operational Specialist Intern (Apr 2023 – Jun 2023): Validated 5,000+ records for audit readiness; reduced correction cycles by 10% across 10+ stakeholders.</p>
+        </div>
+        <div>
+          <p class="font-mono text-mono-tag uppercase text-ink mb-1">Education &amp; Certifications</p>
+          <p>B.Tech, Electronics and Communication Engineering — Guru Tegh Bahadur Institute of Technology, Delhi (2021–2025)</p>
+          <p>Google Data Analytics Professional Certificate (Coursera)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-toggle-icon');
+
+      function applyTheme(isDark) {
+        root.classList.toggle('dark', isDark);
+        if (themeBtn) themeBtn.setAttribute('aria-pressed', String(isDark));
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+
+      try {
+        var savedTheme = localStorage.getItem('artcraft-portfolio-theme');
+        if (savedTheme === 'dark') applyTheme(true);
+      } catch (e) {}
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var nextDark = !root.classList.contains('dark');
+          applyTheme(nextDark);
+          try {
+            localStorage.setItem('artcraft-portfolio-theme', nextDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', function () {
+          var isHidden = mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden', !isHidden);
+          menuToggle.setAttribute('aria-expanded', String(isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNav.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var modal = document.getElementById('resume-modal');
+      var openBtns = [document.getElementById('open-resume-modal'), document.getElementById('hero-resume-btn')];
+      var closeBtn = document.getElementById('close-resume-modal');
+      openBtns.forEach(function (btn) {
+        if (btn && modal) {
+          btn.addEventListener('click', function () { modal.classList.remove('hidden'); });
+        }
+      });
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function () { modal.classList.add('hidden'); });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
